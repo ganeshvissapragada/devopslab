@@ -15,6 +15,38 @@ sudo docker build -t thirdprg .
 sudo docker run  -p 3001:3001 thirdprg
 open localhost:3001
 
+fifth
+sudo docker compose build
+sudo docker compose up -d
+docker ps
+docker ps -a
+open http://localhost:8080
+
+sixth
+
+mkdir program-6
+cd program-6
+
+nano Dockerfile
+
+sudo docker build -t program-6 .
+
+sudo docker tag program-6 <dockerhub-username>/program-6:latest
+sudo docker login -u <dockerhub-username>
+sudo docker push <dockerhub-username>/program-6:latest
+
+sudo docker tag program-6 ghcr.io/<github-username>/program-6:latest
+echo $GITHUB_PAT | sudo docker login ghcr.io -u <github-username> --password-stdin
+sudo docker push ghcr.io/<github-username>/program-6:latest
+
+git init
+git remote add origin https://github.com/<github-username>/program-6.git
+git remote set-url origin https://github.com/<github-username>/program-6.git
+
+git add .
+git commit -m "Initial commit"
+git push -u origin main
+
 seventh prog
 kubectl apply -f nginx-deployment.yaml
 kubectl get deployments
